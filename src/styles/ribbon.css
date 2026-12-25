@@ -1,0 +1,531 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #fff 0, var(--paper) 50%, #e4e6eb 100%);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1800px;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.loop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.ring {
+  transform-style: preserve-3d;
+}
+
+.row {
+  position: absolute;
+  width: 280px;
+  height: 124px;
+  left: -140px;
+  top: -62px;
+  display: flex;
+  gap: 5px;
+}
+
+.row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+.tile {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  outline: 0 solid var(--ink);
+}
+
+.tile.on {
+  outline-width: 4px;
+}
+
+.ribbon-shadow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 34px;
+  border-radius: 50%;
+  background: rgb(13 13 13 / 0.26);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+/* Text around the ribbon */
+
+.hello {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(28px, 5vh, 56px);
+  width: min(31vw, 580px);
+  pointer-events: none;
+}
+
+.hello h1 {
+  font-size: clamp(2rem, 3.35vw, 4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  text-wrap: wrap;
+}
+
+.hello p {
+  margin-top: 18px;
+  max-width: 40ch;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hello .open {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.passing {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(28px, 5vh, 56px);
+  width: min(27vw, 330px);
+  text-align: right;
+  pointer-events: none;
+}
+
+.passing a,
+.passing button {
+  pointer-events: auto;
+}
+
+.count {
+  font: 700 clamp(4rem, 7.4vw, 7.5rem) / 0.95 var(--display);
+  letter-spacing: -0.07em;
+  color: var(--maroon);
+}
+
+.count small {
+  font: 600 1rem var(--body);
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-left: 12px;
+}
+
+.passing-name {
+  display: inline-block;
+  margin-top: 6px;
+  font: 600 1.375rem/1.2 var(--display);
+  letter-spacing: -0.03em;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--maroon);
+}
+
+.passing-name:hover {
+  color: var(--maroon);
+}
+
+.passing-line {
+  margin-top: 8px;
+  min-height: 4.5em;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+}
+
+.controls button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.controls svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Card that follows the pointer */
+
+.peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 290px;
+  padding: 10px 10px 18px;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -12px rgb(13 13 13 / 0.4);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.92);
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.15s, visibility 0.15s;
+}
+
+.peek.show {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.peek-art {
+  position: relative;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.peek h3,
+.peek p,
+.peek > span {
+  margin-inline: 6px;
+}
+
+.peek h3 {
+  margin-top: 14px;
+}
+
+.peek p {
+  margin-block: 6px 10px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.peek > span {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+/* Tile artwork. Sizes are relative to the tile, so the same poster fits the card. */
+
+.po {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  font-family: var(--display);
+  text-align: left;
+  line-height: 1;
+}
+
+.po b {
+  font-weight: 700;
+}
+
+.po small {
+  font: 700 9cqh/1 var(--body);
+}
+
+.po em {
+  font-family: var(--serif);
+}
+
+.po-stack {
+  background: #000;
+  color: #fff;
+}
+
+.po-stack b {
+  display: block;
+  font-size: 25cqh;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.po-stack b:nth-child(2n) {
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+}
+
+.po-stack u {
+  position: absolute;
+  right: 8cqh;
+  top: 8cqh;
+  width: 9cqh;
+  height: 9cqh;
+  border-radius: 50%;
+}
+
+.po-foil {
+  color: #fff;
+  background:
+    linear-gradient(0deg, #000, transparent 28%, transparent 72%, #000),
+    linear-gradient(90deg, #000, #2d5bff, #ff8fc8, #f4ecdc, #ffe23a, #ff6a1f, #000) 0 0 / 33.34% 100%;
+}
+
+.po-foil small {
+  position: absolute;
+  top: 8cqh;
+  left: 8cqh;
+}
+
+.po-foil b {
+  position: absolute;
+  left: 8cqh;
+  bottom: 7cqh;
+  font-size: 23cqh;
+  letter-spacing: -0.04em;
+}
+
+.po-label {
+  background: #e4e5e9;
+}
+
+.po-label span {
+  position: absolute;
+  inset: 12cqh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  font: 700 14cqh/1 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.po-repeat small {
+  display: block;
+  background: #ffe23a;
+  color: var(--ink);
+  padding: 5cqh 8cqh;
+}
+
+.po-repeat b {
+  display: block;
+  font-size: 18cqh;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  padding: 0 8cqh;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.po-repeat b:nth-of-type(2n) {
+  color: #fff;
+}
+
+.po-band {
+  background: var(--cream);
+}
+
+.po-band > span {
+  display: flex;
+  align-items: center;
+  height: 58%;
+  padding: 0 8cqh;
+}
+
+.po-band b {
+  font-size: 32cqh;
+  color: #fff;
+  letter-spacing: -0.05em;
+}
+
+.po-band small {
+  display: block;
+  margin: 7cqh 8cqh 1cqh;
+}
+
+.po-band em {
+  margin: 0 8cqh;
+  font-size: 16cqh;
+}
+
+.po-photo {
+  background-size: cover;
+  background-position: center;
+}
+
+.po-photo span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 18cqh 8cqh 8cqh;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
+  color: #fff;
+  font: 600 14cqh/1 var(--display);
+  letter-spacing: -0.02em;
+}
+
+.po-serif small {
+  position: absolute;
+  left: 8cqh;
+  top: 8cqh;
+}
+
+.po-serif em {
+  position: absolute;
+  left: 8cqh;
+  right: 6cqh;
+  bottom: 9cqh;
+  font-size: 34cqh;
+  line-height: 0.9;
+}
+
+.po-number {
+  color: #fff;
+}
+
+.po-number b {
+  position: absolute;
+  left: 6cqh;
+  top: 6cqh;
+  font-size: 66cqh;
+  letter-spacing: -0.07em;
+}
+
+.po-number b.long {
+  top: 18cqh;
+  font-size: 44cqh;
+}
+
+.po-number small {
+  position: absolute;
+  left: 8cqh;
+  bottom: 8cqh;
+}
+
+.po-ticket {
+  background: #ffe23a;
+  border: 2px dashed #000;
+  border-radius: 6px;
+}
+
+.po-ticket b {
+  position: absolute;
+  left: 8cqh;
+  top: 10cqh;
+  font-size: 22cqh;
+  letter-spacing: -0.04em;
+}
+
+.po-ticket small {
+  position: absolute;
+  left: 8cqh;
+  bottom: 9cqh;
+  font-size: 11cqh;
+}
+
+.po-chips {
+  background: #000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4cqh;
+  padding: 8cqh;
+  align-content: center;
+}
+
+.po-chips i {
+  font: 700 11cqh/1 var(--body);
+  background: #fff;
+  color: #000;
+  border-radius: 99px;
+  padding: 4cqh 7cqh;
+}
+
+.po-chips i:nth-child(3n) {
+  background: #ffe23a;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    min-height: 660px;
+  }
+
+  .hello {
+    top: calc(var(--header) + 14px);
+    bottom: auto;
+    right: var(--gutter);
+    width: auto;
+  }
+
+  .hello h1 {
+    font-size: clamp(1.8rem, 8.2vw, 3rem);
+    max-width: 15em;
+  }
+
+  .hello p {
+    display: none;
+  }
+
+  .passing {
+    left: var(--gutter);
+    bottom: 22px;
+    width: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 16px;
+    text-align: left;
+  }
+
+  .count {
+    font-size: 3.5rem;
+    grid-row: span 1;
+  }
+
+  .count small {
+    display: none;
+  }
+
+  .passing-line {
+    display: none;
+  }
+
+  .passing-name {
+    margin: 0;
+  }
+
+  .controls {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+
+  .peek {
+    display: none;
+  }
+}
