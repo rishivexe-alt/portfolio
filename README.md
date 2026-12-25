@@ -2,7 +2,7 @@
 
 My portfolio site. The opening screen is a 3D ribbon of my projects: spin it, hover a tile for a summary, click to jump to the project further down the page.
 
-**Live:** https://rishivexe-alt.github.io/Rishi-Portfolio/
+**Live:** https://rishivexe-alt.github.io/portfolio/
 
 ![Preview of the site](public/preview.png)
 
@@ -17,9 +17,9 @@ npm run dev
 
 ## Change the content
 
-All the text, links and project details are in [`src/data/site.ts`](src/data/site.ts). Project images are in `src/assets/projects`.
+All the text, links and project details are in [`src/data/site.ts`](src/data/site.ts). The pictures on the ribbon tiles are in `src/assets/projects`.
 
-To add a project, add an entry to `projects`. The first four get the large layout. To put it on the ribbon as well, add its position (counting from 0) to `rows` in [`src/data/ribbon.ts`](src/data/ribbon.ts).
+To add a project, add an entry to `projects`. To put it on the ribbon as well, add its position (counting from 0) to `rows` in [`src/data/ribbon.ts`](src/data/ribbon.ts).
 
 ## How the ribbon works
 
@@ -32,6 +32,6 @@ To add a project, add an entry to `projects`. The first four get the large layou
 
 Every push to `main` is type-checked, linted, built and published by [GitHub Actions](.github/workflows/deploy.yml). In the repository settings, **Pages → Source** has to be set to **GitHub Actions**.
 
-If you rename the repository, update the URLs in `index.html`.
+If you rename the repository, update the URLs in `index.html`, the default `base` in `vite.config.ts` and the link at the top of this file, then push so the site is published at the new address.
 
 Built with React, TypeScript and Vite. Type is set in Poppins, Hanken Grotesk and Instrument Serif.

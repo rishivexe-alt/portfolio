@@ -5,14 +5,16 @@ export default function Education() {
     <section id="education" className="wrap">
       <h2>Education</h2>
       <ul className="table education">
-        {education.map(({ course, place, years, score }) => (
+        {education.map(({ course, place, years, score, unit }) => (
           <li key={course}>
             <div>
               <h3>{course}</h3>
               <p className="muted">{place}</p>
+              <p className="muted">{years}</p>
             </div>
-            <p>{years}</p>
-            <p className="score">{score}</p>
+            <p className="grade">
+              <strong>{score}</strong> {unit}
+            </p>
           </li>
         ))}
       </ul>

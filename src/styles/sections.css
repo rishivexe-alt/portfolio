@@ -13,68 +13,50 @@ h2 {
 
 /* Work */
 
-.work figure img {
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 20px clamp(28px, 5vw, 80px);
+  padding: clamp(32px, 4vw, 52px) 0;
+  border-top: 1px solid var(--line);
 }
 
-.work figcaption {
-  margin-top: 10px;
+.project:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.project h3 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.project .summary {
+  max-width: 62ch;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.project dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 44px;
+  margin-top: 24px;
+}
+
+.project dt {
   font-size: 0.9375rem;
   color: var(--muted);
 }
 
-.feature {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: start;
-}
-
-.feature + .feature {
-  margin-top: clamp(64px, 9vw, 128px);
-}
-
-.feature:nth-of-type(2n) {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-}
-
-.feature:nth-of-type(2n) figure {
-  order: 2;
-}
-
-.feature h3 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  margin-bottom: 14px;
-}
-
-.feature dl {
-  margin-top: 26px;
-  border-bottom: 1px solid var(--line);
-}
-
-.feature dl div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 20px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-}
-
-.feature dt {
-  color: var(--muted);
-}
-
-.feature dd {
+.project dd {
+  margin: 0;
   font-weight: 700;
 }
 
 .tools {
-  margin-top: 18px;
+  margin-top: 10px;
+  max-width: 40ch;
   color: var(--muted);
 }
 
@@ -93,31 +75,6 @@ h2 {
 
 .links a:hover {
   color: var(--ink);
-}
-
-.more {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(56px, 7vw, 96px) clamp(28px, 5vw, 80px);
-  margin-top: clamp(72px, 10vw, 144px);
-}
-
-.more img {
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: left top;
-  background: #fff;
-}
-
-.more #mosfet img,
-.more #ev-charging img {
-  object-fit: contain;
-  object-position: center;
-}
-
-.more h3 {
-  font-size: 1.5rem;
-  margin: 22px 0 8px;
 }
 
 /* About */
@@ -198,13 +155,53 @@ h2 {
 }
 
 .education > li {
-  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) minmax(0, 2fr);
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
 }
 
-.score {
-  font: 600 1.25rem/1.3 var(--display);
-  letter-spacing: -0.03em;
-  text-align: right;
+.education h3 {
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+}
+
+/* Grades sit in a chip package: pins along the top and bottom, notch on the left. */
+.grade {
+  position: relative;
+  width: 212px;
+  margin-block: 12px;
+  padding: 18px 20px 18px 38px;
+  background: var(--maroon);
+  color: var(--cream);
+  border-radius: 5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.grade strong {
+  display: block;
+  font: 700 2.5rem/1 var(--display);
+  letter-spacing: -0.05em;
+  margin-bottom: 4px;
+}
+
+.grade::before {
+  content: '';
+  position: absolute;
+  inset: -9px 14px;
+  z-index: -1;
+  background: repeating-linear-gradient(90deg, #8d919b 0 10px, transparent 10px 24.8px);
+}
+
+.grade::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 11px;
+  height: 22px;
+  transform: translateY(-50%);
+  background: var(--paper);
+  border-radius: 0 11px 11px 0;
 }
 
 /* Contact */
@@ -279,23 +276,10 @@ h2 {
 }
 
 @media (max-width: 860px) {
-  .feature,
-  .feature:nth-of-type(2n),
-  .more,
+  .project,
   .about-grid,
   .table > li {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .feature:nth-of-type(2n) figure {
-    order: 0;
-  }
-
-  .education > li {
-    grid-template-columns: 1fr auto;
-  }
-
-  .education > li > div {
-    grid-column: 1 / -1;
-  }
 }

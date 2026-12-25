@@ -1,14 +1,11 @@
-import aerocrypt from '../assets/projects/aerocrypt.webp'
 import aeronexus from '../assets/projects/aeronexus.webp'
-import aerostack2 from '../assets/projects/aerostack2.webp'
 import evCharging from '../assets/projects/ev-charging.webp'
 import incept from '../assets/projects/incept-3.webp'
 import mosfet from '../assets/projects/mosfet.webp'
 import pcbInspector from '../assets/projects/pcb-inspector.webp'
-import secureIot from '../assets/projects/secure-iot.webp'
 
 export const links = {
-  email: 'rishi1ga23ec135@gmail.com',
+  email: 'rishivexe@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rishi-p2105/',
   github: 'https://github.com/rishivexe-alt',
 }
@@ -45,18 +42,15 @@ export interface Project {
   summary: string
   facts?: [string, string][]
   tools: string[]
-  image: string
-  /** Pixel size of the image, so the page doesn't shift while it loads. */
-  size: [number, number]
-  alt: string
-  caption: string
+  /** Artwork for the ribbon tile, if the project has one. */
+  image?: string
   repo: string
   demo?: string
 }
 
 const repo = (name: string) => `${links.github}/${name}`
 
-/** The first four get the large layout. The order also sets the ribbon numbers. */
+/** The order here also sets the ribbon numbers. */
 export const projects: Project[] = [
   {
     id: 'incept-3',
@@ -66,15 +60,12 @@ export const projects: Project[] = [
     summary:
       'A buck converter that takes 15 V from USB-C and gives 3.3, 5 or 12 V at the turn of a switch. A TLC555 generates the PWM, a discrete P-channel MOSFET does the switching, and soft-start, undervoltage and overcurrent protection sit around it. I took it from the circuit idea to a two-layer PCB.',
     facts: [
-      ['Output at 5 V setting', '4.966 V, 7 mV ripple'],
-      ['Efficiency at 12 V', '86.8%'],
+      ['Simulated output at 5 V setting', '4.966 V, 7 mV ripple'],
+      ['Simulated efficiency at 12 V', '86.8%'],
       ['Switching frequency', '25 kHz'],
     ],
     tools: ['KiCad', 'ngspice', 'NI Multisim', 'Python'],
     image: incept,
-    size: [1400, 971],
-    alt: 'Two-layer PCB layout of the INCEPT-3 converter in KiCad',
-    caption: 'Board layout in KiCad. Figures are ngspice results at 15 V in, 10 Ω load.',
     repo: repo('INCEPT-3'),
   },
   {
@@ -90,10 +81,6 @@ export const projects: Project[] = [
       ['Sensors', 'BMP280, MPU6050, NEO-6M'],
     ],
     tools: ['ESP32', 'LoRa', 'Embedded C', 'Python', 'Streamlit'],
-    image: aerocrypt,
-    size: [1050, 455],
-    alt: 'AeroCrypt ground dashboard showing temperature, pressure and motion readings from the latest packet',
-    caption: 'Packet 2276 on the ground station.',
     repo: repo('AeroCrypt'),
   },
   {
@@ -110,9 +97,6 @@ export const projects: Project[] = [
     ],
     tools: ['ROS 2 Humble', 'AeroStack2', 'Gazebo', 'Python'],
     image: aeronexus,
-    size: [1100, 600],
-    alt: 'Five quadrotors flying in a V formation in the Gazebo simulator',
-    caption: 'V formation behind an elected leader, in Gazebo.',
     repo: repo('AeroNexus'),
   },
   {
@@ -129,9 +113,6 @@ export const projects: Project[] = [
     ],
     tools: ['Python', 'YOLOv8', 'PyTorch', 'Streamlit'],
     image: pcbInspector,
-    size: [1240, 820],
-    alt: 'A green circuit board next to the same board with detected defects labelled',
-    caption: 'Original board on the left, detections on the right.',
     repo: repo('PCB-AI-Defect-Inspector'),
     demo: 'https://pcb-ai-defect-inspector-rishi.streamlit.app',
   },
@@ -143,10 +124,6 @@ export const projects: Project[] = [
     summary:
       'Three simulated drones survey an area each. When one stalls, a mission manager interrupts a busy helper, gives it the leftover waypoints, then sends it back to finish its own area.',
     tools: ['ROS 2 Humble', 'AeroStack2', 'Gazebo', 'Python'],
-    image: aerostack2,
-    size: [1000, 600],
-    alt: 'Mission log showing waypoints being transferred from drone 0 to drone 2',
-    caption: 'Mission log at the moment drone 2 takes over.',
     repo: repo('aerostack2-multi-drone-systems'),
   },
   {
@@ -157,10 +134,6 @@ export const projects: Project[] = [
     summary:
       'An ESP8266 node that watches temperature, humidity, gas and distance. It raises the alarm on the device itself, so safety never waits on the network, then sends encrypted readings over MQTT to a database and dashboard.',
     tools: ['ESP8266', 'AES-128-CBC', 'MQTT', 'SQLite', 'Streamlit'],
-    image: secureIot,
-    size: [1090, 700],
-    alt: 'Monitoring dashboard showing device status and live sensor readings',
-    caption: 'Live readings from the node.',
     repo: repo('AES-Enabled-Industrial-IoT-Monitoring-and-Safety-System'),
   },
   {
@@ -172,9 +145,6 @@ export const projects: Project[] = [
       'I wanted to see why a MOSFET’s I–V curve looks the way it does, so I simulated an n-channel device in 2D, from doping and channel formation to pinch-off, then extracted its transconductance and gain.',
     tools: ['COMSOL 6.2', 'Semiconductor Module'],
     image: mosfet,
-    size: [1300, 650],
-    alt: 'Plots of electron concentration and electric potential across the MOSFET',
-    caption: 'Electron concentration and potential at two drain voltages.',
     repo: repo('Mosfet-Comsol-DC-Simulation'),
   },
   {
@@ -186,9 +156,6 @@ export const projects: Project[] = [
       'A 30 kHz resonant charger modelled in Simulink. Coils are never perfectly aligned in real life, so I also studied how power and efficiency change with air gap, sideways shift, frequency and compensation type.',
     tools: ['MATLAB', 'Simulink', 'Simscape Electrical', 'Python'],
     image: evCharging,
-    size: [960, 410],
-    alt: 'Charts of coil coupling and output power against air gap',
-    caption: 'Coupling and output power as the air gap grows.',
     repo: repo('Robust-Inductive-Wireless-Electric-Vehicle-Charging'),
   },
 ]
@@ -244,18 +211,21 @@ export const education = [
     course: 'B.E. Electronics & Communication Engineering',
     place: 'Global Academy of Technology, Bengaluru. VTU Honours programme.',
     years: '2023 to present',
-    score: '9.48 CGPA',
+    score: '9.48',
+    unit: 'CGPA',
   },
   {
     course: 'Pre-University, Science',
     place: 'RNS PU College, Bengaluru',
     years: '2023',
     score: '88%',
+    unit: 'Aggregate',
   },
   {
     course: 'ICSE, Class X',
     place: 'Aryan Presidency School, Bengaluru',
     years: '2021',
     score: '94%',
+    unit: 'Aggregate',
   },
 ]
